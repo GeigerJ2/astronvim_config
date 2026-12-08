@@ -42,7 +42,8 @@ return {
         vim.wo[winid].linebreak = true
         vim.wo[winid].breakindent = true
         vim.wo[winid].smoothscroll = true
-        vim.wo[winid].foldlevel = 99 -- start fully unfolded (diff folds context at 0)
+        vim.wo[winid].foldenable = true
+        vim.wo[winid].foldlevel = 0 -- auto-fold unchanged regions like GitHub
         goto_first_change(bufnr, winid)
       end,
     })

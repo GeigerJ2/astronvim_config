@@ -327,7 +327,7 @@ return {
               vim.wo[winid].breakindent = true
               -- Diff mode folds unchanged regions by default; show the whole
               -- file unfolded during review (every line visible).
-              vim.wo[winid].foldenable = false
+              vim.wo[winid].foldenable = true
             end)
             break
           end
