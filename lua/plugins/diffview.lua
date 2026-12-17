@@ -190,6 +190,10 @@ return {
       { "n", "[C", actions.select_prev_commit, { desc = "Prev commit" } },
       -- L: commit message float, like in the file-history panel.
       { "n", "L", actions.open_commit_log, { desc = "Show commit message" } },
+      -- ,of: open the working-tree file at the cursor's line in a new tab,
+      -- shadowing Octo's global ,of (which can't parse diffview:// buffers).
+      -- Diffview resolves the path and line itself, so no URI parsing here.
+      { "n", "<localleader>of", actions.goto_file_tab, { desc = "Open file in new tab" } },
       -- NOTE: `<Leader>ga` lives as a global mapping in astrocore.lua so it
       -- works in any normal buffer, not just diffview view panes.
     })
