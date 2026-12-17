@@ -17,20 +17,19 @@ return {
 
       -- Replicate barbecue's default autocmd, but skip octo review_diff buffers
       -- so their winbar (set in octo.lua) is not overwritten
-      vim.api.nvim_create_autocmd({
-        "WinResized",
-        "BufWinEnter",
-        "CursorMoved",
-        "InsertLeave",
-        "BufModifiedSet",
-      }, {
-        group = vim.api.nvim_create_augroup("barbecue.updater", {}),
-        callback = function()
-          local bufname = vim.api.nvim_buf_get_name(0)
-          if bufname:match "^octo://" then return end
-          require("barbecue.ui").update()
-        end,
-      })
+      local group = vim.api.nvim_create_augroup("barbecue.updater", {})
+      local function update()
+        local bufname = vim.api.nvim_buf_get_name(0)
+        if bufname:match "^octo://" then return end
+        require("barbecue.ui").update()
+      end
+      local events = { "WinResized", "BufWinEnter", "CursorMoved", "InsertLeave" }
+      if vim.fn.exists "##BufModifiedSet" == 1 then
+        table.insert(events, "BufModifiedSet")
+      else
+        vim.api.nvim_create_autocmd("OptionSet", { group = group, pattern = "modified", callback = update })
+      end
+      vim.api.nvim_create_autocmd(events, { group = group, callback = update })
     end,
   },
 }
